@@ -164,7 +164,7 @@ router.post("/expenses", async (req, res) => {
       await savedExpense.save();
 
       if (savedExpense.groupId) {
-        await sendGroupNotification(savedExpense,"added");
+        await sendGroupNotification(savedExpense,"spent");
       }
 
       return res.json({
@@ -512,7 +512,7 @@ const sendGroupNotification = async (expense,action) => {
     const username = expense.user.split("@")[0] || expense.name
 
     const bodyText =
-      `${expense.name} ₹${expense.amount} ${action} by ${username}. Balnce ₹${balance}`;
+      `${expense.name} ₹${expense.amount} ${action} by ${username}. Balance ₹${balance}`;
 
     // Expo messages array
     const messages = tokens.map(token => ({
